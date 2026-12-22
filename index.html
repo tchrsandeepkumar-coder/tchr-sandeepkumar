@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tchr.sandeepkumar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fc;color:#172554}
+header{background:linear-gradient(120deg,#101b48,#2563eb);color:white;text-align:center;padding:30px 12px}
+header h1{color:#ffdc59;font-size:28px}
+nav{background:#0d183b;padding:14px;text-align:center;position:sticky;top:0}
+nav a{color:white;text-decoration:none;margin:9px;font-size:14px}
+.hero{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white;text-align:center;padding:48px 15px}
+.hero h2{font-size:27px}
+.container{max-width:1000px;margin:auto;padding:22px 15px}
+h2.section{text-align:center;color:#174ea6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 12px #0001}
+.card h3{color:#2563eb}
+button{background:#2563eb;color:white;padding:10px 16px;border:0;border-radius:7px;cursor:pointer}
+.tag{background:#e0eaff;color:#174ea6;padding:4px 9px;border-radius:15px;font-size:12px}
+#detail{display:none;background:white;padding:20px;border-radius:12px;white-space:pre-wrap}
+footer{background:#101b48;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎓 Tchr.sandeepkumar</h1>
+<p>ज्ञान से सफलता की ओर!</p>
+<p>Bihar Board | Class 10th | Session 2026-27</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#subjects">Subjects</a>
+<a href="#daily">Daily Classes</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>कक्षा 10वीं की तैयारी अब होगी आसान!</h2>
+<p>Notes | MCQ | Important Questions | PDF | Video Classes</p>
+<p>आपकी सफलता हमारा लक्ष्य है।</p>
+</section>
+
+<section class="container" id="subjects">
+<h2 class="section">📚 हमारे विषय</h2>
+<div class="grid">
+<div class="card"><h3>📐 गणित</h3><p>सूत्र, उदाहरण और अभ्यास प्रश्न।</p></div>
+<div class="card"><h3>🔬 विज्ञान</h3><p>भौतिकी, रसायन और जीव विज्ञान।</p></div>
+<div class="card"><h3>🌍 सामाजिक विज्ञान</h3><p>इतिहास, भूगोल और नागरिक शास्त्र।</p></div>
+<div class="card"><h3>📖 हिंदी एवं अंग्रेजी</h3><p>व्याकरण और महत्वपूर्ण प्रश्न।</p></div>
+</div>
+</section>
+
+<section class="container" id="daily">
+<h2 class="section">🔥 आज की महत्वपूर्ण क्लास</h2>
+<div class="grid" id="posts"></div>
+<div id="detail">
+<button onclick="document.getElementById('detail').style.display='none'">← वापस</button>
+<h2 id="title"></h2>
+<p id="content"></p>
+</div>
+</section>
+
+<section class="container" id="contact">
+<div class="card" style="text-align:center">
+<h2>Teacher.Sandeep Kumar</h2>
+<p>Learn Today • Lead Tomorrow</p>
+<p>Class 10th Bihar Board Education Portal</p>
+</div>
+</section>
+
+<footer>
+<h3>Tchr.sandeepkumar</h3>
+<p>ज्ञान से सफलता की ओर!</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+const lessons=[
+{
+subject:"गणित",
+title:"द्विघात समीकरण",
+description:"महत्वपूर्ण सूत्र और प्रश्न",
+content:"द्विघात समीकरण का सामान्य रूप:\n\nax² + bx + c = 0\n\nमूल निकालने का सूत्र:\nx = (-b ± √(b²-4ac))/2a"
+},
+{
+subject:"विज्ञान",
+title:"प्रकाश का परावर्तन",
+description:"परावर्तन के नियम",
+content:"प्रकाश के परावर्तन के दो नियम:\n\n1. आपतन कोण परावर्तन कोण के बराबर होता है।\n\n2. आपतित किरण, परावर्तित किरण और अभिलंब एक ही तल में होते हैं।"
+},
+{
+subject:"सामाजिक विज्ञान",
+title:"लोकतंत्र",
+description:"महत्वपूर्ण प्रश्न एवं उत्तर",
+content:"लोकतंत्र एक ऐसी शासन व्यवस्था है जिसमें जनता अपने प्रतिनिधियों का चुनाव करती है।"
+}
+];
+
+const posts=document.getElementById("posts");
+
+lessons.forEach((lesson)=>{
+const card=document.createElement("div");
+card.className="card";
+
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=lesson.subject;
+
+const heading=document.createElement("h3");
+heading.textContent=lesson.title;
+
+const desc=document.createElement("p");
+desc.textContent=lesson.description;
+
+const btn=document.createElement("button");
+btn.textContent="पूरा पढ़ें →";
+btn.onclick=()=>{
+document.getElementById("title").textContent=lesson.title;
+document.getElementById("content").textContent=lesson.content;
+document.getElementById("detail").style.display="block";
+document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+};
+
+card.append(tag,heading,desc,btn);
+posts.appendChild(card);
+});
+</script>
+
+</body>
+</html>
